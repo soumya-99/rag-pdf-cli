@@ -1,0 +1,12 @@
+[project]
+name = "rag_pdf_cli_ollama"
+version = "0.1.0"
+description = "Terminal RAG app to chat with PDFs using Ollama (LangChain)"
+requires-python = ">=3.14"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

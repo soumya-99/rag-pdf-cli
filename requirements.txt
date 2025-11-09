@@ -1,0 +1,7 @@
+langchain>=0.0.280
+langchain-ollama>=0.3.0
+pypdf>=3.14
+faiss-cpu>=1.7.4
+python-dotenv>=1.0.0
+rich>=13.0.0
+sentence-transformers>=2.2.2
