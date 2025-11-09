@@ -7,13 +7,12 @@ from .vectorstore.vectorstore_factory import VectorStoreFactory
 from .retriever.retriever_factory import RetrieverFactory
 from .chains.qa_chain import create_qa_chain
 from .chat.terminal_chat import TerminalChat
-import sys
-import os
+import sys, os
 
 logger = get_logger(__name__)
 
 def cli_entry():
-    p = ArgumentParser(description='RAG PDF CLI (Ollama)')
+    p = ArgumentParser(description='RAG PDF CLI (LMStudio)')
     p.add_argument('--ingest', type=str, help='Path to PDF to ingest')
     p.add_argument('--store-name', type=str, required=True, help='Name for vectorstore (folder)')
     p.add_argument('--chat', action='store_true', help='Launch chat against store-name')

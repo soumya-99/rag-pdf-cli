@@ -1,8 +1,6 @@
 from rich.console import Console
 from rich.prompt import Prompt
 from ..utils import safe_print, save_audit
-import time
-
 console = Console()
 
 class TerminalChat:
@@ -13,21 +11,15 @@ class TerminalChat:
 
     def run(self):
         console.print('[bold green]Chat started. Type "exit" or Ctrl-C to quit.[/bold green]')
-        history = []
         while True:
             try:
                 q = Prompt.ask('Question').strip()
-                if q.lower() in ('exit', 'quit'):
+                if q.lower() in ('exit','quit'):
                     console.print('Goodbye.')
                     break
-                # run QA chain (retriever is bound into chain)
                 res = self.qa_chain.run(question=q)
-                # some chains return dicts; handle both
                 if isinstance(res, dict) and 'result' in res:
                     answer = res['result']
-                    srcs = res.get('source_documents', [])
-                elif isinstance(res, dict) and 'answer' in res:
-                    answer = res['answer']
                     srcs = res.get('source_documents', [])
                 else:
                     answer = res

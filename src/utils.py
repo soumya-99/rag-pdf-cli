@@ -1,6 +1,5 @@
 import json, os, time
 from rich.console import Console
-
 console = Console()
 
 def safe_print(answer, sources):
